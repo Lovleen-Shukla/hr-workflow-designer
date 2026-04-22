@@ -1,0 +1,196 @@
+.topbar {
+  height: 52px;
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 10px;
+  flex-shrink: 0;
+  z-index: 20;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.3);
+}
+
+/* ─── Brand ────────────────────────────────────────────────────────────────── */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.logo {
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(99,102,241,0.4);
+  flex-shrink: 0;
+}
+
+.brandName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* ─── Separator ─────────────────────────────────────────────────────────────── */
+.sep {
+  width: 1px;
+  height: 22px;
+  background: var(--color-border);
+  flex-shrink: 0;
+}
+
+/* ─── Title area ────────────────────────────────────────────────────────────── */
+.titleArea {
+  display: flex;
+  align-items: center;
+}
+
+.titleBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 4px 8px;
+  cursor: pointer;
+  color: var(--color-text);
+  transition: background 0.15s, border-color 0.15s;
+  max-width: 260px;
+}
+
+.titleBtn:hover {
+  background: var(--color-surface-3);
+  border-color: var(--color-border);
+}
+
+.titleText {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+.editIcon {
+  color: var(--color-text-3);
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.titleBtn:hover .editIcon { opacity: 1; }
+
+.titleInput {
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--color-surface-3);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  padding: 4px 10px;
+  outline: none;
+  min-width: 180px;
+  max-width: 280px;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+
+/* ─── Spacer ─────────────────────────────────────────────────────────────── */
+.spacer { flex: 1; }
+
+/* ─── Group ────────────────────────────────────────────────────────────────── */
+.group {
+  display: flex;
+  gap: 2px;
+}
+
+/* ─── Icon button ────────────────────────────────────────────────────────── */
+.iconBtn {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  color: var(--color-text-3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.iconBtn:hover:not(:disabled) {
+  background: var(--color-surface-3);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+.iconBtn:disabled { opacity: 0.28; cursor: default; }
+
+/* ─── Ghost button ───────────────────────────────────────────────────────── */
+.ghostBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.ghostBtn:hover {
+  background: var(--color-surface-3);
+  border-color: var(--color-border-2);
+  color: var(--color-text);
+}
+
+/* ─── Simulate button ────────────────────────────────────────────────────── */
+.actions { display: flex; gap: 8px; align-items: center; }
+
+.simulateBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 16px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: none;
+  border-radius: var(--radius-md);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(16,185,129,0.3);
+}
+.simulateBtn:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(16,185,129,0.4);
+}
+.simulateBtn:disabled { opacity: 0.65; cursor: default; transform: none; }
+
+.spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

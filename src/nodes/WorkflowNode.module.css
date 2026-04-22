@@ -1,0 +1,148 @@
+/* ─── Base node ──────────────────────────────────────────────────────────── */
+.node {
+  background: linear-gradient(145deg, #131c2e 0%, #0f172a 100%);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 10px 14px 12px 18px;
+  min-width: 168px;
+  max-width: 232px;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.18s, box-shadow 0.18s, transform 0.12s;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+.node:hover {
+  border-color: var(--color-border-2);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  transform: translateY(-1px);
+}
+
+.selected {
+  border-color: var(--node-color) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--node-color) 30%, transparent),
+    0 4px 20px rgba(0,0,0,0.5) !important;
+  transform: translateY(-1px);
+}
+
+/* ─── Left accent bar ─────────────────────────────────────────────────────── */
+.accent {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--node-color);
+  box-shadow: 0 0 8px var(--node-color);
+}
+
+/* ─── Header ──────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: color-mix(in srgb, var(--node-color) 12%, transparent);
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.badge {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--node-color);
+  opacity: 0.9;
+}
+
+/* ─── Title ───────────────────────────────────────────────────────────────── */
+.title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Subtitle ────────────────────────────────────────────────────────────── */
+.subtitle {
+  font-size: 10.5px;
+  color: #64748b;
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Meta chips ─────────────────────────────────────────────────────────── */
+.metaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 9.5px;
+  font-weight: 500;
+  border: 1px solid var(--color-border);
+}
+
+.chipKey {
+  background: var(--color-surface-3);
+  color: var(--color-text-3);
+  padding: 1px 5px;
+  border-right: 1px solid var(--color-border);
+}
+
+.chipVal {
+  background: var(--color-surface-2);
+  color: var(--color-text-2);
+  padding: 1px 5px;
+  max-width: 80px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Handle ─────────────────────────────────────────────────────────────── */
+.handle {
+  width: 10px !important;
+  height: 10px !important;
+  background: var(--node-color) !important;
+  border: 2px solid #0f172a !important;
+  border-radius: 50% !important;
+  transition: transform 0.15s, box-shadow 0.15s !important;
+}
+
+.handle:hover {
+  transform: scale(1.5) !important;
+  box-shadow: 0 0 8px var(--node-color) !important;
+}
+
+/* ─── Node-type shimmer on hover ─────────────────────────────────────────── */
+.start:hover   { box-shadow: 0 4px 20px rgba(16,185,129,0.1); }
+.task:hover    { box-shadow: 0 4px 20px rgba(99,102,241,0.1); }
+.approval:hover{ box-shadow: 0 4px 20px rgba(245,158,11,0.1); }
+.auto:hover    { box-shadow: 0 4px 20px rgba(6,182,212,0.1); }
+.end:hover     { box-shadow: 0 4px 20px rgba(244,63,94,0.1); }

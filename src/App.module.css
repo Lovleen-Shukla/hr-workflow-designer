@@ -1,0 +1,97 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.workspace {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.canvasWrap {
+  flex: 1;
+  position: relative;
+  background: var(--color-surface);
+  /* Subtle dot grid */
+  background-image: radial-gradient(circle at 1px 1px, rgba(99,102,241,0.10) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* ─── React Flow overrides ────────────────────────────────────────────────── */
+.canvasWrap :global(.react-flow__background) {
+  opacity: 0;
+}
+
+.canvasWrap :global(.react-flow__controls) {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  bottom: 24px !important;
+  left: 24px !important;
+}
+
+.canvasWrap :global(.react-flow__controls-button) {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-3);
+  fill: var(--color-text-3);
+  width: 32px;
+  height: 32px;
+  transition: background 0.15s, fill 0.15s;
+}
+
+.canvasWrap :global(.react-flow__controls-button:hover) {
+  background: var(--color-surface-3);
+  fill: var(--color-text);
+}
+
+.canvasWrap :global(.react-flow__controls-button:last-child) {
+  border-bottom: none;
+}
+
+.canvasWrap :global(.react-flow__minimap) {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  bottom: 24px !important;
+  right: 24px !important;
+}
+
+.canvasWrap :global(.react-flow__minimap-mask) {
+  fill: rgba(8,13,26,0.65);
+}
+
+.canvasWrap :global(.react-flow__edge-path) {
+  stroke: var(--color-border-2);
+  stroke-width: 1.5;
+  transition: stroke 0.2s;
+}
+
+.canvasWrap :global(.react-flow__edge.selected .react-flow__edge-path),
+.canvasWrap :global(.react-flow__edge:hover .react-flow__edge-path) {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 4px rgba(99,102,241,0.5));
+}
+
+.canvasWrap :global(.react-flow__edge-interaction) {
+  cursor: pointer;
+}
+
+/* animate selected edges */
+.canvasWrap :global(.react-flow__edge.selected .react-flow__edge-path) {
+  stroke-dasharray: 8 4;
+  animation: edge-flow 0.5s linear infinite;
+}
+
+@keyframes edge-flow {
+  to { stroke-dashoffset: -12; }
+}
